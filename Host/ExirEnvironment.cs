@@ -76,6 +76,9 @@ namespace ExirModuleUnitGlobal
             string[] candidates =
             {
                 @"C:\Exir",
+                @"C:\ExirSecretary",
+                @"D:\Exir",
+                @"D:\ExirSecretary",
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "Exir"),
                 Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86), "Exir")
             };
