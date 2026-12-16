@@ -173,13 +173,38 @@ namespace ExirModuleUnitGlobal
 
         private static Assembly ResolveFromExirInstall(object sender, ResolveEventArgs args)
         {
-            if (string.IsNullOrEmpty(InstallPath))
-                return null;
+            try
+            {
+                if (string.IsNullOrEmpty(InstallPath))
+                    return null;
 
-            string name = new AssemblyName(args.Name).Name + ".dll";
-            string path = Path.Combine(InstallPath, name);
-            if (File.Exists(path))
-                return Assembly.LoadFrom(path);
+                // Ignore resource / already-failed mscorlib-style requests.
+                string simpleName = new AssemblyName(args.Name).Name;
+                if (string.IsNullOrEmpty(simpleName) ||
+                    simpleName.EndsWith(".resources", StringComparison.OrdinalIgnoreCase))
+                    return null;
+
+                string[] probeDirs =
+                {
+                    AppDomain.CurrentDomain.BaseDirectory,
+                    InstallPath
+                };
+
+                foreach (string dir in probeDirs)
+                {
+                    string path = Path.Combine(dir, simpleName + ".dll");
+                    if (File.Exists(path))
+                        return Assembly.LoadFrom(path);
+
+                    path = Path.Combine(dir, simpleName + ".exe");
+                    if (File.Exists(path))
+                        return Assembly.LoadFrom(path);
+                }
+            }
+            catch
+            {
+                // Let the original FileNotFoundException surface.
+            }
 
             return null;
         }

@@ -35,37 +35,57 @@
   <ItemGroup>
     <Reference Include="Admission">
       <HintPath>$(ExirInstallPath)\Admission.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="DBConnect">
       <HintPath>$(ExirInstallPath)\DBConnect.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="Exporter">
       <HintPath>$(ExirInstallPath)\Exporter.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="PatientFile">
       <HintPath>$(ExirInstallPath)\PatientFile.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="PluginManager">
       <HintPath>$(ExirInstallPath)\PluginManager.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="SearchEngine">
       <HintPath>$(ExirInstallPath)\SearchEngine.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="StaticData">
+      <HintPath>$(ExirInstallPath)\StaticData.dll</HintPath>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="Timing">
       <HintPath>$(ExirInstallPath)\Timing.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PMH">
+      <HintPath>$(ExirInstallPath)\PMH.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PezeshkFile">
+      <HintPath>$(ExirInstallPath)\PezeshkFile.dll</HintPath>
+      <Private>True</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Vaziat">
+      <HintPath>$(ExirInstallPath)\Vaziat.dll</HintPath>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="System" />
@@ -104,5 +124,32 @@
     <Error
       Condition="!Exists('$(ExirInstallPath)\PluginManager.dll')"
       Text="Exir install not found at '$(ExirInstallPath)'. Install Exir (EasyTeb), run it fully once, or set EXIR_HOME to the folder that contains EasyTeb.exe / PluginManager.dll." />
+  </Target>
+  <!-- Copy transitive Exir runtime deps that Private=True does not pull automatically. -->
+  <Target Name="CopyExirRuntimeDeps" AfterTargets="Build">
+    <ItemGroup>
+      <ExirRuntimeDep Include="$(ExirInstallPath)\HookCenter.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Exir.International.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Newtonsoft.Json.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\FarsiLibrary.Utils.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\FarsiLibrary.Win.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\FarsiLibrary.Resources.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Ionic.Zip.Reduced.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\MetroFramework.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\MetroFramework.Fonts.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\AmirCalendar.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\CheckBoxComboBox.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Alex75.JsonViewer.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Stimulsoft.Base.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Stimulsoft.Report.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Stimulsoft.Report.Win.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Stimulsoft.Controls.dll" />
+      <ExirRuntimeDep Include="$(ExirInstallPath)\Stimulsoft.Controls.Win.dll" />
+    </ItemGroup>
+    <Copy
+      SourceFiles="@(ExirRuntimeDep)"
+      DestinationFolder="$(TargetDir)"
+      SkipUnchangedFiles="true"
+      Condition="Exists('%(FullPath)')" />
   </Target>
 </Project>

@@ -35,32 +35,32 @@
   <ItemGroup>
     <Reference Include="Admission">
       <HintPath>$(ExirInstallPath)\Admission.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="DBConnect">
       <HintPath>$(ExirInstallPath)\DBConnect.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="PatientFile">
       <HintPath>$(ExirInstallPath)\PatientFile.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="PluginManager">
       <HintPath>$(ExirInstallPath)\PluginManager.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="SearchEngine">
       <HintPath>$(ExirInstallPath)\SearchEngine.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="Timing">
       <HintPath>$(ExirInstallPath)\Timing.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
     <Reference Include="System" />
