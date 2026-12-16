@@ -1,0 +1,1 @@
+Server=.\SQLEXPRESS;Database=EasyTeb;uid=sa;pwd=YOUR_PASSWORD_HERE;

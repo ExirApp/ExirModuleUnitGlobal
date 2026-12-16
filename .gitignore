@@ -1,0 +1,81 @@
+## Visual Studio / MSBuild
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ll]og/
+[Ll]ogs/
+*.pdb
+*.cache
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+
+## NuGet
+packages/
+*.nupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Secrets & local machine config — never commit
+cn.config
+**/cn.config
+*.bak
+*.mdf
+*.ldf
+*.safetensors
+appsettings.*.local.json
+
+## Exir binaries (install Exir separately; do not vendor)
+General Lib/
+**/General Lib/
+libs/
+**/EasyTeb.exe
+**/ExirSecretary.exe
+**/ExirDoctor.exe
+
+## OS / IDE
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+## Misc
+*.zip
+*.7z
+TestResults/
+[Tt]est[Rr]esult*/
+BuildLog.*

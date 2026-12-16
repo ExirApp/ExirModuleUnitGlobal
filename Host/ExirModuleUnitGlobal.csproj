@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6A91D2C4-3E8F-4B7A-9D11-0C5E8F2A4B61}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ExirModuleUnitGlobal</RootNamespace>
+    <AssemblyName>ExirModuleUnitGlobal</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Admission">
+      <HintPath>$(ExirInstallPath)\Admission.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DBConnect">
+      <HintPath>$(ExirInstallPath)\DBConnect.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Exporter">
+      <HintPath>$(ExirInstallPath)\Exporter.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PatientFile">
+      <HintPath>$(ExirInstallPath)\PatientFile.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PluginManager">
+      <HintPath>$(ExirInstallPath)\PluginManager.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="SearchEngine">
+      <HintPath>$(ExirInstallPath)\SearchEngine.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Timing">
+      <HintPath>$(ExirInstallPath)\Timing.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ExirEnvironment.cs" />
+    <Compile Include="frmHarness.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmHarness.Designer.cs">
+      <DependentUpon>frmHarness.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\samples\plgLabTest\plgLabTest.csproj">
+      <Project>{CC2E1B4F-AE2B-49DD-A680-D8C037CFCAE3}</Project>
+      <Name>plgLabTest</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\samples\plgEndocrineGrowthChart\plgEndocrineGrowthChart.csproj">
+      <Project>{EC5DBF2A-A77A-47A8-81C3-37557B1A075F}</Project>
+      <Name>plgEndocrineGrowthChart</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureExirInstall" BeforeTargets="ResolveAssemblyReferences">
+    <Error
+      Condition="!Exists('$(ExirInstallPath)\PluginManager.dll')"
+      Text="Exir install not found at '$(ExirInstallPath)'. Install Exir (EasyTeb), run it fully once, or set EXIR_HOME to the folder that contains EasyTeb.exe / PluginManager.dll." />
+  </Target>
+</Project>

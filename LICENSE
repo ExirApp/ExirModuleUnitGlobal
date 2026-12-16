@@ -1,0 +1,13 @@
+Copyright (c) ExirApp
+
+Sample module source in this repository is provided for developers building
+plugins for the Exir (EasyTeb) clinic software.
+
+The Exir / EasyTeb application, its binaries, and related proprietary
+components are NOT licensed by this file. Obtain them only by installing
+Exir from ExirApp.
+
+Permission is granted to use, copy, and modify the sample and harness
+source in this repository for the purpose of developing Exir modules,
+provided that confidential clinic data, connection strings, and Exir
+binaries are never redistributed with derivative public copies.

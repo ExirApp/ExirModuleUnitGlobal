@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CC2E1B4F-AE2B-49DD-A680-D8C037CFCAE3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>plgExam</RootNamespace>
+    <AssemblyName>plgLabTest</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Admission">
+      <HintPath>$(ExirInstallPath)\Admission.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="DBConnect">
+      <HintPath>$(ExirInstallPath)\DBConnect.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PatientFile">
+      <HintPath>$(ExirInstallPath)\PatientFile.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="PluginManager">
+      <HintPath>$(ExirInstallPath)\PluginManager.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="SearchEngine">
+      <HintPath>$(ExirInstallPath)\SearchEngine.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="Timing">
+      <HintPath>$(ExirInstallPath)\Timing.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CustomDate.cs" />
+    <Compile Include="frmEditExam.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmEditExam.Designer.cs">
+      <DependentUpon>frmEditExam.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmLabSummary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmLabSummary.Designer.cs">
+      <DependentUpon>frmLabSummary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="LabData.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Specific.cs" />
+    <Compile Include="userLabTest.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="userLabTest.Designer.cs">
+      <DependentUpon>userLabTest.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="frmEditExam.resx">
+      <DependentUpon>frmEditExam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmLabSummary.resx">
+      <DependentUpon>frmLabSummary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="userLabTest.resx">
+      <DependentUpon>userLabTest.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\check.png" />
+    <None Include="Resources\71b837ca48cf5ce94dc8193520d6fdce.gif" />
+    <None Include="Resources\loader.gif" />
+    <None Include="Resources\settings-N.png" />
+    <None Include="Resources\gears.png" />
+    <None Include="Resources\company-summary-icon-outline-style-vector.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureExirInstall" BeforeTargets="ResolveAssemblyReferences">
+    <Error
+      Condition="!Exists('$(ExirInstallPath)\PluginManager.dll')"
+      Text="Exir install not found at '$(ExirInstallPath)'. Install Exir (EasyTeb), run it fully once, or set EXIR_HOME." />
+  </Target>
+</Project>

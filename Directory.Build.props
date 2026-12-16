@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <!--
+    Exir core assemblies are NOT shipped in this repo.
+    Install and run Exir (EasyTeb) first, then point builds at that folder.
+    Override with environment variable EXIR_HOME if your install is not C:\Exir.
+  -->
+  <PropertyGroup>
+    <ExirInstallPath Condition="'$(EXIR_HOME)' != ''">$(EXIR_HOME)</ExirInstallPath>
+    <ExirInstallPath Condition="'$(ExirInstallPath)' == ''">C:\Exir</ExirInstallPath>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+  </PropertyGroup>
+</Project>
