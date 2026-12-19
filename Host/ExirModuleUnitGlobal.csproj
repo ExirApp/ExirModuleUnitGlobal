@@ -123,7 +123,7 @@
   <Target Name="EnsureExirInstall" BeforeTargets="ResolveAssemblyReferences">
     <Error
       Condition="!Exists('$(ExirInstallPath)\PluginManager.dll')"
-      Text="Exir install not found at '$(ExirInstallPath)'. Install Exir (EasyTeb), run it fully once, or set EXIR_HOME to the folder that contains EasyTeb.exe / PluginManager.dll." />
+      Text="Exir install not found at '$(ExirInstallPath)'. Download Exir from https://exirmatab.com/uploads/Exir-latest.zip (https://ExirMatab.com), install it, run it fully once, or set EXIR_HOME to the folder that contains EasyTeb.exe / PluginManager.dll." />
   </Target>
   <!-- Copy transitive Exir runtime deps that Private=True does not pull automatically. -->
   <Target Name="CopyExirRuntimeDeps" AfterTargets="Build">

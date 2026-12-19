@@ -6,6 +6,8 @@ Clone this repository, open the solution, study the sample modules, then add you
 
 > **Requirement:** Exir must already be installed and fully run at least once on the developer machine. This repo does **not** ship Exir binaries, connection strings, or clinic data.
 
+**Don't have Exir?** Get it from [https://ExirMatab.com](https://ExirMatab.com) or download it directly: [https://exirmatab.com/uploads/Exir-latest.zip](https://exirmatab.com/uploads/Exir-latest.zip)
+
 ## Prerequisites
 
 1. Windows + Visual Studio 2019/2022 (or Build Tools) with **.NET Framework 4.7.2** targeting pack  

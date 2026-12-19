@@ -27,6 +27,8 @@ namespace ExirModuleUnitGlobal
                     "Exir (EasyTeb) installation was not found.\n\n" +
                     "Install Exir and complete a full first run so the EasyTeb database is created.\n" +
                     "Default look-up path: C:\\Exir\n" +
+                    "If Exir is not installed, get it from https://ExirMatab.com\n" +
+                    "or download it directly: https://exirmatab.com/uploads/Exir-latest.zip\n\n" +
                     "Or set environment variable EXIR_HOME to your Exir install folder.";
                 return false;
             }
@@ -36,7 +38,8 @@ namespace ExirModuleUnitGlobal
             {
                 errorMessage =
                     "Folder looks incomplete as an Exir install:\n" + InstallPath + "\n\n" +
-                    "Install Exir and run it fully once, then try again.\n" +
+                    "Install Exir (https://ExirMatab.com or https://exirmatab.com/uploads/Exir-latest.zip) " +
+                    "and run it fully once, then try again.\n" +
                     "Or set EXIR_HOME to the folder that contains EasyTeb.exe.";
                 return false;
             }
@@ -147,7 +150,8 @@ namespace ExirModuleUnitGlobal
                             errorMessage =
                                 "The EasyTeb database was not found on this machine.\n\n" +
                                 "Before developing modules with this kit you must:\n" +
-                                "1) Install Exir (EasyTeb)\n" +
+                                "1) Install Exir (EasyTeb) - https://ExirMatab.com or " +
+                                "https://exirmatab.com/uploads/Exir-latest.zip\n" +
                                 "2) Run Exir fully at least once so SQL Express and the EasyTeb database are created\n" +
                                 "3) Then open this solution and run the harness again.\n\n" +
                                 "Looked for database: " + databaseName;

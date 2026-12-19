@@ -134,6 +134,6 @@
   <Target Name="EnsureExirInstall" BeforeTargets="ResolveAssemblyReferences">
     <Error
       Condition="!Exists('$(ExirInstallPath)\PluginManager.dll')"
-      Text="Exir install not found at '$(ExirInstallPath)'. Install Exir (EasyTeb), run it fully once, or set EXIR_HOME." />
+      Text="Exir install not found at '$(ExirInstallPath)'. Download Exir from https://exirmatab.com/uploads/Exir-latest.zip (https://ExirMatab.com), install it, run it fully once, or set EXIR_HOME." />
   </Target>
 </Project>
